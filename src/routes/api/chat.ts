@@ -63,7 +63,7 @@ export const Route = createFileRoute("/api/chat")({
             model === "openai/gpt-6.3-astra"
               ? await streamResponse({ model: "openai/gpt-6.3-astra", instructions: INSTRUCTIONS, input, reasoning: { effort: "medium" } })
               : await streamResponse({ model: "openai/gpt-6-astra", instructions: INSTRUCTIONS, input, reasoning: { effort: "low" } });
-        } catch (e) {
+        } catch (e: unknown) {
           console.error("gateway error", e);
           const status = e instanceof GatewayError && e.httpStatus ? e.httpStatus : 500;
           const msg = status === 429 ? "Too many requests, try again in a moment." : status === 402 ? "AI credits ran out." : "The AI couldn't respond.";

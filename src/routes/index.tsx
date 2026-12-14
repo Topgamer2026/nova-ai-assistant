@@ -1,23 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AppShell } from "@/components/chat/AppShell";
+import { ChatView } from "@/components/chat/ChatView";
+import { useSession } from "@/hooks/use-session";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Lumen — free AI assistant for code, math and writing" },
+      { name: "description", content: "Chat with Lumen for free. Sign in to save chats and unlock the Pro model." },
+      { property: "og:title", content: "Lumen — free AI assistant" },
+      { property: "og:description", content: "Coding, math, writing and research help. Free, with optional accounts." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { session, loading } = useSession();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <AppShell session={session}>
+      {!loading && <ChatView key={session ? "member" : "guest"} signedIn={!!session} />}
+    </AppShell>
   );
 }
